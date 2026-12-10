@@ -671,17 +671,17 @@
       "depart_date": "2027-04-03",
       "return_date": "2027-04-08",
       "duration_days": 6,
-      "price_twd": 12014,
-      "airline": "越捷航空",
-      "outbound_depart_time": "2027-04-03T14:10:00",
-      "outbound_arrive_time": "2027-04-03T16:50:00",
-      "return_depart_time": "2027-04-08T08:20:00",
-      "return_arrive_time": "2027-04-08T13:00:00",
+      "price_twd": 18223,
+      "airline": "Sun PhuQuoc Airways",
+      "outbound_depart_time": "2027-04-03T17:25:00",
+      "outbound_arrive_time": "2027-04-03T20:15:00",
+      "return_depart_time": "2027-04-08T11:20:00",
+      "return_arrive_time": "2027-04-08T16:05:00",
       "has_checked_baggage": false,
       "google_flights_url": "https://www.google.com/travel/flights?hl=zh-tw&gl=us&curr=TWD&tfs=CBwQAhoeEgoyMDI3LTA0LTAzagcIARIDVFBFcgcIARIDUFFDGh4SCjIwMjctMDQtMDhqBwgBEgNQUUNyBwgBEgNUUEVAAUgBcAGYAQE&tfu=EgIIAQ",
       "notes": "",
       "in_preferred_window": true,
-      "checked_at": "2026-12-09T14:27:31.695235+00:00"
+      "checked_at": "2026-12-10T16:33:22.008631+00:00"
     }
   }
 }
