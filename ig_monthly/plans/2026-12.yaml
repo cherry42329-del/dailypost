@@ -1,13 +1,13 @@
 # 2026 年 12 月企劃(試作)— 沉香研究所 @magictang2020
 month: "2026-12"
 account: "magictang2020"
-status: confirmed            # 背景選 A 種子發芽
+status: videos_done          # 背景:使用者自備發芽→牡丹盛開影片
 higgsfield:
   model: grok_video_v15_lite    # 1 點/秒;8 秒生成後來回播放補成 20 秒
   aspect_ratio: "9:16"
   duration: 8
 posts:
-  - no: 25
+  - post_no: 25
     type: reel
     date: "2026-12-22"          # 2026 冬至(台灣時間 12/22 清晨交節)
     topic: "冬至改運的 6 個具體做法"
@@ -31,4 +31,9 @@ posts:
       # 原煙霧版:"Vertical 9:16 slow-motion shot. An antique bronze incense burner with ornate openwork lid on a dark surface, a single thin stream of white incense smoke rising and gently curling, tiny golden glitter particles and warm bokeh floating in the dark background, deep black and gold palette, luxury oriental meditative mood. No people, no text."
       - "Vertical 9:16 slow-motion macro shot. A young green seedling slowly unfolding its first two leaves, gentle golden top light, deep black background with drifting golden dust particles and soft gold bokeh, cinematic, hopeful, luxury black and gold palette. No people, no text."
       # 原煙霧版:"Vertical 9:16 slow-motion close-up of soft white incense smoke swirling and curling into elegant spirals against a pure black background, scattered golden dust particles and warm gold bokeh drifting slowly, cinematic, dreamy, high contrast. No people, no text."
-    video_urls: []
+    video_urls:                 # 使用者自備背景(發芽→牡丹盛開,10 秒),放慢填滿全長
+      - "ig_monthly/assets/2026-12_peony_bloom.mp4"
+    bg_mode: stretch
+    bg_darken: 0.6
+    card_y: 0.30                # 花在畫面中下方,字卡移到上方避開
+    text_halo: 0.45

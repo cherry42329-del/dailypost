@@ -27,7 +27,7 @@ def _draw_line(draw, xy, text, font, spacing, fill):
         x += draw.textlength(ch, font=font) + spacing
 
 
-def text_layer(lines, x, y, size=30, spacing=4, line_gap=1.9, align="left"):
+def text_layer(lines, x, y, size=30, spacing=4, line_gap=1.9, align="left", halo=0):
     font = ImageFont.truetype(FONT, size)
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -38,18 +38,28 @@ def text_layer(lines, x, y, size=30, spacing=4, line_gap=1.9, align="left"):
         ly = y + i * size * line_gap
         _draw_line(ds, (lx + 2, ly + 2), line, font, spacing, (0, 0, 0, 230))
         _draw_line(d, (lx, ly), line, font, spacing, (255, 255, 255, 255))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(5))
-    return Image.alpha_composite(shadow, img)
+    if halo:  # 字後方柔和暗色光暈(不是方框),亮背景也看得清楚
+        box = img.getbbox()
+        if box:
+            band = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            pad = size * 1.6
+            ImageDraw.Draw(band).rounded_rectangle(
+                (box[0] - pad, box[1] - pad * 0.7, box[2] + pad, box[3] + pad * 0.7),
+                radius=int(pad), fill=(0, 0, 0, int(255 * halo)))
+            shadow = Image.alpha_composite(band.filter(ImageFilter.GaussianBlur(size * 1.2)), shadow)
+    glow = shadow.filter(ImageFilter.GaussianBlur(10))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(4))
+    return Image.alpha_composite(Image.alpha_composite(glow, shadow), img)
 
 
-def title_layer(main, sub=None):
+def title_layer(main, sub=None, halo=0):
     """開頭頁:大標題 + 小副標,水平與垂直置中。"""
     big, small = 46, 28
     lines_main = wrap_cn(main, 12)
     h_main = len(lines_main) * big * 1.5
     h_total = h_main + (small * 2.4 if sub else 0)
     y0 = (H - h_total) / 2 - 40
-    img = text_layer(lines_main, 0, y0, size=big, spacing=6, line_gap=1.5, align="center")
+    img = text_layer(lines_main, 0, y0, size=big, spacing=6, line_gap=1.5, align="center", halo=halo)
     if sub:
         img = Image.alpha_composite(img, text_layer(
             wrap_cn(sub, 16), 0, y0 + h_main + small * 0.9, size=small, spacing=4, align="center"))
@@ -97,7 +107,20 @@ def _dur(path):
         "ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]).strip())
 
 
-def build_background(clips, total, tmp, xfade=0.6):
+def build_stretched(clip, total, tmp):
+    """單支有「過程」的影片(例如發芽→開花):放慢到剛好填滿總長度,用補幀保持順暢,不倒放。"""
+    factor = total / _dur(clip)
+    out = os.path.join(tmp, "stretch.mp4")
+    _ff("-i", clip, "-vf",
+        f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,"
+        f"setpts={factor:.4f}*PTS,minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:vsbmc=1",
+        "-an", "-t", f"{total}", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", out)
+    return out
+
+
+def build_background(clips, total, tmp, xfade=0.6, mode="pingpong"):
+    if mode == "stretch":
+        return build_stretched(clips[0], total, tmp)
     norm = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1"
     pps = []
     for i, c in enumerate(clips):
@@ -128,7 +151,10 @@ def build_background(clips, total, tmp, xfade=0.6):
 
 
 # ---------- 合成 ----------
-def render(bg_clips, title, cards, out, title_secs=3.0, seg_secs=1.6, fade=0.3):
+def render(bg_clips, title, cards, out, title_secs=3.0, seg_secs=1.6, fade=0.3,
+           bg_mode="pingpong", darken=0.0, card_y=0.59, halo=0.0):
+    """bg_mode: pingpong(來回播放,適合煙霧等無方向畫面)/ stretch(放慢單支影片,適合有生長過程的畫面)
+    darken: 0~1,背景偏亮時壓暗並加暗角,讓白字清楚。"""
     tmp = tempfile.mkdtemp()
     layers = []  # (png, start, end)
 
@@ -138,7 +164,7 @@ def render(bg_clips, title, cards, out, title_secs=3.0, seg_secs=1.6, fade=0.3):
         layers.append((p, a, b))
 
     if isinstance(title, dict):  # {main: 大字, sub: 小字} → 置中開頭頁
-        add(title_layer(title["main"], title.get("sub")), 0.2, title_secs)
+        add(title_layer(title["main"], title.get("sub"), halo), 0.2, title_secs)
     else:
         title_lines = [l for part in title.replace("\\n", "\n").split("\n") for l in wrap_cn(part)]
         add(text_layer(title_lines, 55, 200, size=32), 0.2, title_secs)
@@ -148,14 +174,18 @@ def render(bg_clips, title, cards, out, title_secs=3.0, seg_secs=1.6, fade=0.3):
             lines = wrap_cn(seg)
             if k == 0:
                 lines = [f"{n}."] + lines
-            add(text_layer(lines, 143, 760 - (40 if k == 0 else 0), size=29, line_gap=1.45), t, t + seg_secs)
+            add(text_layer(lines, 143, H * card_y - (40 if k == 0 else 0), size=29, line_gap=1.45,
+                           halo=halo), t, t + seg_secs)
             t += seg_secs
     total = t + 0.4
     add(watermark_layer(), 0.8, total)
 
-    bg = build_background(bg_clips, total, tmp)
+    bg = build_background(bg_clips, total, tmp, mode=bg_mode)
     inputs = ["-i", bg]
     chain, last = "", "[0:v]"
+    if darken:
+        chain = f"[0:v]eq=brightness={-0.15 * darken:.3f}:saturation={1 - 0.15 * darken:.3f},vignette=a=PI/{4 - 1.5 * darken:.2f}[d0];"
+        last = "[d0]"
     for i, (p, a, b) in enumerate(layers, 1):
         inputs += ["-loop", "1", "-t", f"{total}", "-i", p]
         chain += (f"[{i}:v]format=rgba,fade=t=in:st={a}:d={fade}:alpha=1,"
@@ -188,8 +218,10 @@ def run_plan(plan_path, out_dir):
         if not clips:
             print(f"[略過] 第 {i} 則尚未有背景影片")
             continue
-        out = os.path.join(out_dir, f"{post.get('date', i)}_no{post.get('no', i)}.mp4")
-        render(clips, post["title"], post["cards"], out)
+        out = os.path.join(out_dir, f"{post.get('date', i)}_no{post.get('post_no', i)}.mp4")
+        render(clips, post["title"], post["cards"], out,
+               bg_mode=post.get("bg_mode", "pingpong"), darken=post.get("bg_darken", 0.0),
+               card_y=post.get("card_y", 0.59), halo=post.get("text_halo", 0.0))
         print(f"[完成] {out}")
 
 

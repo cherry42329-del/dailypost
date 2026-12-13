@@ -15,7 +15,7 @@ higgsfield:
   aspect_ratio: "9:16"
   duration: 8
 posts:
-  - no: 0                      # 篇號接續上個月
+  - post_no: 0                      # 篇號接續上個月
     type: reel
     date: "YYYY-MM-DD"
     topic: ""
@@ -38,8 +38,12 @@ posts:
     bg_prompts:                # 兩支 4 秒短片(共約 8 點);主題依當月題材挑選,黑金色調、No people, no text
       - ""
       - ""
-    video_urls: []
-  - no: 0
+    video_urls: []             # Higgsfield 網址,或使用者自備影片路徑(放 ig_monthly/assets/)
+    bg_mode: pingpong          # pingpong:來回播放(煙霧等無方向畫面) / stretch:放慢單支影片(生長、開花等有過程的畫面)
+    bg_darken: 0               # 背景偏亮時 0.4~0.7,壓暗+暗角
+    card_y: 0.59               # 字卡垂直位置(0~1),主體在中下方時改 0.30 避開
+    text_halo: 0               # 字後方暗色光暈 0~0.6,亮背景時用
+  - post_no: 0
     type: carousel             # 一月一神佛 AI 視覺輪播(Higgsfield generate_image,4:5)
     date: "YYYY-MM-DD"
     deity: ""
