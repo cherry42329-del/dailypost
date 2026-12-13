@@ -34,6 +34,5 @@ posts:
     video_urls:                 # 使用者自備背景(發芽→牡丹盛開,10 秒),放慢填滿全長
       - "ig_monthly/assets/2026-12_peony_bloom.mp4"
     bg_mode: stretch
-    bg_darken: 0.6
-    card_y: 0.30                # 花在畫面中下方,字卡移到上方避開
-    text_halo: 0.45
+    bg_darken: 0.9
+    text_halo: 0.5
