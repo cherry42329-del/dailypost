@@ -275,3 +275,25 @@ python -m flight_monitor.main --no-notify --no-refresh
   只會連到官網首頁,需自行輸入日期查詢。
 - 監控日期(2027年)距離現在較遠,許多航空公司(尤其傳統航空)的航班時刻表要提前約
   11-12個月才會開放訂票,初期可能會持續收到「本次未找到符合條件的選項」的通知,屬正常現象。
+
+---
+
+## 每月 IG 貼文排程（Higgsfield 背景影片 + 文案疊字）
+
+**流程**
+
+1. **每月 1 日** Claude 的排程任務會自動啟動，依 `ig_monthly/plans/TEMPLATE.yaml` 格式草擬當月貼文（日期、主題、疊在影片上的文字、IG 說明文、背景影片提示詞），存成 `ig_monthly/plans/YYYY-MM.yaml`，並等你確認。
+2. 你回覆修改或「確認」後，Claude 用 Higgsfield 為每則貼文產生 9:16 背景影片（預設 `grok_video_v15_lite`，5 秒約 5 點）。
+3. 用下列指令把文案疊上影片，輸出可直接上傳 IG Reels 的 mp4：
+
+```bash
+python -m ig_monthly.overlay --plan ig_monthly/plans/2027-01.yaml --out out/2027-01
+```
+
+單支影片也可以：
+
+```bash
+python -m ig_monthly.overlay --video bg.mp4 --text "第一行\n第二行" --out out.mp4 --position bottom
+```
+
+需要 `ffmpeg` 與中文字型（Noto Sans CJK 或文泉驛正黑），字型可用 `--font` 指定。

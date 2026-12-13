@@ -1,0 +1,19 @@
+# 每月 IG 貼文企劃(複製成 YYYY-MM.yaml)
+# 流程:每月 1 日 Claude 依此格式草擬 → 你確認/修改 → 用 Higgsfield 產背景影片 → 疊上文案輸出 mp4
+month: "2027-01"
+status: draft            # draft → confirmed → videos_done → posted
+higgsfield:
+  model: grok_video_v15_lite   # 5 秒 720p 約 5 點;預設 auto(Seedance 2.5)約 35 點
+  aspect_ratio: "9:16"
+  duration: 5
+posts:
+  - date: "2027-01-05"
+    topic: "新年第一篇"
+    overlay_text: "新年第一篇｜2027 一起出發吧！\n留言「機票」拿本月特價航線"
+    text_position: center      # top / center / bottom
+    caption: |
+      新的一年，第一站想去哪？✈️
+      留言「機票」我私訊你本月特價航線 👇
+      #旅行 #機票 #2027
+    bg_prompt: "Slow aerial drift over a calm turquoise sea at sunrise, soft warm light, cinematic, no text, no people"
+    video_url: ""              # Higgsfield 完成後填入
