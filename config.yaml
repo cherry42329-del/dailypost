@@ -1,11 +1,6 @@
 origin: TPE
 
-trips:
-  - name: "富國島監控"
-    range_start: "2027-04-03"
-    range_end: "2027-04-08"
-    preferred_start: "2027-04-03"
-    preferred_end: "2027-04-08"
+trips: []
 
 # 這次是鎖定單一固定日期區間(4/3~4/8,共6天)的監控,不是彈性天數搜尋,
 # 所以把 duration 上下限都設成6,強迫只產生「4/3出發、4/8回程」這一組日期組合。
