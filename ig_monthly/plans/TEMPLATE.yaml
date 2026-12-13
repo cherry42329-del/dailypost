@@ -2,6 +2,10 @@
 # 帳號定位:現代生活玄學與能量管理;受眾:年輕、高消費力女性;語氣犀利有共鳴,用「妳」
 # 每月 3 篇:高資訊密度條列 Reels ×2 + 一月一神佛 AI 視覺輪播 ×1
 # 閉環:情緒痛點 → 磁場修補 → 導流「供好香/捐香」(個人檔案連結)
+# 固定呈現方式(ig_monthly/style_reel.py):明體白字、左上開頭大標題 → 6 則條列(每則在第一個逗號拆兩段)、
+#   @magictang2020 + ✦ 水平置中固定在下方。背景主題不固定,依當月題材給選項(煙霧只是其中一種)。
+# 文案原則:條列寫「具體做法」;避免「明天、今晚、這週」等有時效的字,讓貼文日後滑到仍成立。
+#   每則字卡要有一個逗號,讓畫面分兩段出現。
 # 流程:每月 1~5 日 Claude 給主題建議 → 妳挑選/修改 → 確認後才用 Higgsfield 生成 → 疊字輸出
 month: "YYYY-MM"
 account: "magictang2020"
@@ -28,8 +32,11 @@ posts:
       🔮 追蹤+留下「關鍵字」，接引上天開運能量。
       (三句重點摘要)
       ✨ 落實能量修補行動： 想透過「供好香」來沉澱空間磁場、與神明能量深度連結嗎？ 欲了解捐香細節，請直接點擊個人檔案連結 🔗 願好運隨行 #主題標籤 #糖三藏 #自我覺察 #magictang2020 #短影音 #Reels
-    bg_prompt: "Slow-motion vertical background video. Incense smoke ... dark interior, meditative luxury oriental mood. No people, no text."
-    video_url: ""
+    style: magictang
+    bg_prompts:                # 兩支 4 秒短片(共約 8 點);主題依當月題材挑選,黑金色調、No people, no text
+      - ""
+      - ""
+    video_urls: []
   - no: 0
     type: carousel             # 一月一神佛 AI 視覺輪播(Higgsfield generate_image,4:5)
     date: "YYYY-MM-DD"

@@ -43,9 +43,10 @@ def text_layer(lines, x, y, size=30, spacing=4, line_gap=1.9, align="left"):
 
 
 def watermark_layer():
-    img = text_layer([HANDLE], W - 85, 1095, size=24, spacing=1, align="right")
+    """@magictang2020 水平置中固定在下方,下面一顆 ✦。"""
+    img = text_layer([HANDLE], 0, 1095, size=24, spacing=1, align="center")
     d = ImageDraw.Draw(img)
-    cx, cy, r = 598, 1162, 16  # ✦ 四角星
+    cx, cy, r = W // 2, 1150, 14  # ✦ 四角星
     pts = [(cx, cy - r), (cx + r * .22, cy - r * .22), (cx + r, cy), (cx + r * .22, cy + r * .22),
            (cx, cy + r), (cx - r * .22, cy + r * .22), (cx - r, cy), (cx - r * .22, cy - r * .22)]
     d.polygon(pts, fill=(200, 200, 200, 150))

@@ -10,20 +10,19 @@ posts:
   - no: 25
     type: reel
     date: "2026-12-22"          # 2026 冬至(台灣時間 12/22 清晨交節)
-    topic: "冬至・一陽來復"
-    title: "冬至是一年最暗的一天，\n也是妳好運開始回升的起點"
+    topic: "冬至改運的 6 個具體做法"
+    title: "冬至是一年陰極陽生的轉運點，\n做好這 6 件事，讓好運開始回升"
     cards:
-      - "冬至夜最長，但從明天起，白天會一天比一天長。"
-      - "能量也一樣，最低潮的時候，往往就是轉運的開始。"
-      - "今年讓妳耗盡的人和事，別再帶進新的一年。"
-      - "今晚早點回家，吃碗熱湯圓，好好跟自己團圓。"
-      - "點一柱好香，讓這一年的委屈與疲憊隨煙散去。"
-      - "一陽生，萬物始。妳的好運，從今晚開始回升。"
-    seconds_per_card: 3
+      - "冬至前把家裡徹底打掃，丟掉壞掉與用不到的舊物。"
+      - "用熱水泡腳暖身，讓停滯的氣血與運勢重新流動。"
+      - "和家人一起吃湯圓，用團圓補足人和的能量。"
+      - "點一柱好香靜心，感謝這一年所有的經歷。"
+      - "寫下今年想放下的事，對自己說一聲辛苦了。"
+      - "寫下新一年的三個願望，讓初生的陽氣帶它發芽。"
     caption: |
       🔮 追蹤+留下「一陽來復」，接引上天開運能量。
-      冬至是全年最暗的一夜，卻也是陽氣重新升起的轉折點。 把今年耗盡妳的人事留在今晚，好好跟自己團圓。 最低潮過去了，從明天起，光會一天比一天多。
-      ✨ 落實能量修補行動： 想在冬至這天透過「供好香」為新的一年沉澱磁場、與神明能量深度連結嗎？ 欲了解捐香細節，請直接點擊個人檔案連結 🔗 願好運隨行 #冬至 #一陽來復 #轉運 #糖三藏 #自我覺察 #magictang2020 #短影音 #Reels
+      冬至陰極陽生，是全年最適合為自己轉運的節點。 清空舊物、暖身團圓、點香感恩，把耗損的能量一一收回。 放下該放下的，寫下想實現的，讓好運跟著陽氣一起回升。
+      ✨ 落實能量修補行動： 想在冬至透過「供好香」為新的一年沉澱磁場、與神明能量深度連結嗎？ 欲了解捐香細節，請直接點擊個人檔案連結 🔗 願好運隨行 #冬至 #一陽來復 #冬至改運 #糖三藏 #自我覺察 #magictang2020 #短影音 #Reels
     style: magictang            # 用 ig_monthly/style_reel.py 輸出(明體白字、分段出現、右下浮水印)
     bg_prompts:                 # 兩支 4 秒短片(共 8 點),來回播放 + 交叉淡化接成完整長度
       - "Vertical 9:16 slow-motion shot. An antique bronze incense burner with ornate openwork lid on a dark surface, a single thin stream of white incense smoke rising and gently curling, tiny golden glitter particles and warm bokeh floating in the dark background, deep black and gold palette, luxury oriental meditative mood. No people, no text."
