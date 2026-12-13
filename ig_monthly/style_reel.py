@@ -42,6 +42,20 @@ def text_layer(lines, x, y, size=30, spacing=4, line_gap=1.9, align="left"):
     return Image.alpha_composite(shadow, img)
 
 
+def title_layer(main, sub=None):
+    """開頭頁:大標題 + 小副標,水平與垂直置中。"""
+    big, small = 46, 28
+    lines_main = wrap_cn(main, 12)
+    h_main = len(lines_main) * big * 1.5
+    h_total = h_main + (small * 2.4 if sub else 0)
+    y0 = (H - h_total) / 2 - 40
+    img = text_layer(lines_main, 0, y0, size=big, spacing=6, line_gap=1.5, align="center")
+    if sub:
+        img = Image.alpha_composite(img, text_layer(
+            wrap_cn(sub, 16), 0, y0 + h_main + small * 0.9, size=small, spacing=4, align="center"))
+    return img
+
+
 def watermark_layer():
     """@magictang2020 水平置中固定在下方,下面一顆 ✦。"""
     img = text_layer([HANDLE], 0, 1095, size=24, spacing=1, align="center")
@@ -123,8 +137,11 @@ def render(bg_clips, title, cards, out, title_secs=3.0, seg_secs=1.6, fade=0.3):
         img.save(p)
         layers.append((p, a, b))
 
-    title_lines = [l for part in title.replace("\\n", "\n").split("\n") for l in wrap_cn(part)]
-    add(text_layer(title_lines, 55, 200, size=32), 0.2, title_secs)
+    if isinstance(title, dict):  # {main: 大字, sub: 小字} → 置中開頭頁
+        add(title_layer(title["main"], title.get("sub")), 0.2, title_secs)
+    else:
+        title_lines = [l for part in title.replace("\\n", "\n").split("\n") for l in wrap_cn(part)]
+        add(text_layer(title_lines, 55, 200, size=32), 0.2, title_secs)
     t = title_secs
     for n, card in enumerate(cards, 1):
         for k, seg in enumerate(split_card(card)):

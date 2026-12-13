@@ -1,7 +1,7 @@
 # 2026 年 12 月企劃(試作)— 沉香研究所 @magictang2020
 month: "2026-12"
 account: "magictang2020"
-status: draft
+status: confirmed            # 背景選 A 種子發芽
 higgsfield:
   model: grok_video_v15_lite    # 1 點/秒;8 秒生成後來回播放補成 20 秒
   aspect_ratio: "9:16"
@@ -11,7 +11,9 @@ posts:
     type: reel
     date: "2026-12-22"          # 2026 冬至(台灣時間 12/22 清晨交節)
     topic: "冬至改運的 6 個具體做法"
-    title: "冬至是一年陰極陽生的轉運點，\n做好這 6 件事，讓好運開始回升"
+    title:                      # 開頭頁置中:大字 + 小字
+      main: "冬至轉運建議"
+      sub: "這六件事 讓好運回來找你"
     cards:
       - "冬至前把家裡徹底打掃，丟掉壞掉與用不到的舊物。"
       - "用熱水泡腳暖身，讓停滯的氣血與運勢重新流動。"
@@ -25,6 +27,8 @@ posts:
       ✨ 落實能量修補行動： 想在冬至透過「供好香」為新的一年沉澱磁場、與神明能量深度連結嗎？ 欲了解捐香細節，請直接點擊個人檔案連結 🔗 願好運隨行 #冬至 #一陽來復 #冬至改運 #糖三藏 #自我覺察 #magictang2020 #短影音 #Reels
     style: magictang            # 用 ig_monthly/style_reel.py 輸出(明體白字、分段出現、右下浮水印)
     bg_prompts:                 # 兩支 4 秒短片(共 8 點),來回播放 + 交叉淡化接成完整長度
-      - "Vertical 9:16 slow-motion shot. An antique bronze incense burner with ornate openwork lid on a dark surface, a single thin stream of white incense smoke rising and gently curling, tiny golden glitter particles and warm bokeh floating in the dark background, deep black and gold palette, luxury oriental meditative mood. No people, no text."
-      - "Vertical 9:16 slow-motion close-up of soft white incense smoke swirling and curling into elegant spirals against a pure black background, scattered golden dust particles and warm gold bokeh drifting slowly, cinematic, dreamy, high contrast. No people, no text."
+      - "Vertical 9:16 slow-motion macro shot. A single seed cracking open in rich dark soil and a tiny pale green sprout pushing up through the earth, soft warm golden light from above, tiny golden glitter particles and warm bokeh floating in a deep black background, black and gold palette, quiet sacred meditative mood. No people, no text."
+      # 原煙霧版:"Vertical 9:16 slow-motion shot. An antique bronze incense burner with ornate openwork lid on a dark surface, a single thin stream of white incense smoke rising and gently curling, tiny golden glitter particles and warm bokeh floating in the dark background, deep black and gold palette, luxury oriental meditative mood. No people, no text."
+      - "Vertical 9:16 slow-motion macro shot. A young green seedling slowly unfolding its first two leaves, gentle golden top light, deep black background with drifting golden dust particles and soft gold bokeh, cinematic, hopeful, luxury black and gold palette. No people, no text."
+      # 原煙霧版:"Vertical 9:16 slow-motion close-up of soft white incense smoke swirling and curling into elegant spirals against a pure black background, scattered golden dust particles and warm gold bokeh drifting slowly, cinematic, dreamy, high contrast. No people, no text."
     video_urls: []
