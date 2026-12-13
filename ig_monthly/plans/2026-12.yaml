@@ -1,0 +1,20 @@
+# 2026 年 12 月企劃(試作)
+month: "2026-12"
+account: "magictang2020"
+status: draft
+higgsfield:
+  model: grok_video_v15_lite
+  aspect_ratio: "9:16"
+  duration: 5
+posts:
+  - date: "2026-12-22"          # 2026 冬至(台灣時間 12/22 清晨交節)
+    topic: "冬至"
+    overlay_text: "今天冬至\n吃碗湯圓 暖一整年"
+    text_position: center
+    caption: |
+      今天冬至 🥣
+      一年裡夜最長的一天，也是最適合團圓的一天。
+      你家是吃甜湯圓還是鹹湯圓？留言告訴我 👇
+      #冬至 #湯圓 #冬至快樂 #暖暖的
+    bg_prompt: "Close-up of a steaming bowl of sweet glutinous rice balls (tangyuan) in ginger syrup on a wooden table, warm cozy evening light, gentle steam rising, slow push-in camera, shallow depth of field, winter mood, no text, no people"
+    video_url: ""
