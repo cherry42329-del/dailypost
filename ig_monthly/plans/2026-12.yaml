@@ -1,20 +1,28 @@
-# 2026 年 12 月企劃(試作)
+# 2026 年 12 月企劃(試作)— 沉香研究所 @magictang2020
 month: "2026-12"
 account: "magictang2020"
 status: draft
 higgsfield:
-  model: grok_video_v15_lite
+  model: grok_video_v15_lite    # 1 點/秒;8 秒生成後來回播放補成 20 秒
   aspect_ratio: "9:16"
-  duration: 5
+  duration: 8
 posts:
-  - date: "2026-12-22"          # 2026 冬至(台灣時間 12/22 清晨交節)
-    topic: "冬至"
-    overlay_text: "今天冬至\n吃碗湯圓 暖一整年"
-    text_position: center
+  - no: 25
+    type: reel
+    date: "2026-12-22"          # 2026 冬至(台灣時間 12/22 清晨交節)
+    topic: "冬至・一陽來復"
+    title: "冬至是一年最暗的一天，\n也是妳好運開始回升的起點"
+    cards:
+      - "冬至夜最長，但從明天起，白天會一天比一天長。"
+      - "能量也一樣，最低潮的時候，往往就是轉運的開始。"
+      - "今年讓妳耗盡的人和事，別再帶進新的一年。"
+      - "今晚早點回家，吃碗熱湯圓，好好跟自己團圓。"
+      - "點一柱好香，讓這一年的委屈與疲憊隨煙散去。"
+      - "一陽生，萬物始。妳的好運，從今晚開始回升。"
+    seconds_per_card: 3
     caption: |
-      今天冬至 🥣
-      一年裡夜最長的一天，也是最適合團圓的一天。
-      你家是吃甜湯圓還是鹹湯圓？留言告訴我 👇
-      #冬至 #湯圓 #冬至快樂 #暖暖的
-    bg_prompt: "Close-up of a steaming bowl of sweet glutinous rice balls (tangyuan) in ginger syrup on a wooden table, warm cozy evening light, gentle steam rising, slow push-in camera, shallow depth of field, winter mood, no text, no people"
+      🔮 追蹤+留下「一陽來復」，接引上天開運能量。
+      冬至是全年最暗的一夜，卻也是陽氣重新升起的轉折點。 把今年耗盡妳的人事留在今晚，好好跟自己團圓。 最低潮過去了，從明天起，光會一天比一天多。
+      ✨ 落實能量修補行動： 想在冬至這天透過「供好香」為新的一年沉澱磁場、與神明能量深度連結嗎？ 欲了解捐香細節，請直接點擊個人檔案連結 🔗 願好運隨行 #冬至 #一陽來復 #轉運 #糖三藏 #自我覺察 #magictang2020 #短影音 #Reels
+    bg_prompt: "Slow-motion vertical background video. Thin wisps of incense smoke rising and curling beside a small porcelain bowl of steaming tangyuan, warm amber candlelight against a deep dark charcoal wall, winter night, quiet meditative luxury oriental mood. No people, no text."
     video_url: ""

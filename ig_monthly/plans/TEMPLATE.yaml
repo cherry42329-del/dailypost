@@ -1,19 +1,38 @@
-# 每月 IG 貼文企劃(複製成 YYYY-MM.yaml)
-# 流程:每月 1 日 Claude 依此格式草擬 → 你確認/修改 → 用 Higgsfield 產背景影片 → 疊上文案輸出 mp4
-month: "2027-01"
+# 每月 IG 企劃範本 — 沉香研究所 @magictang2020(複製成 YYYY-MM.yaml)
+# 帳號定位:現代生活玄學與能量管理;受眾:年輕、高消費力女性;語氣犀利有共鳴,用「妳」
+# 每月 3 篇:高資訊密度條列 Reels ×2 + 一月一神佛 AI 視覺輪播 ×1
+# 閉環:情緒痛點 → 磁場修補 → 導流「供好香/捐香」(個人檔案連結)
+# 流程:每月 1~5 日 Claude 給主題建議 → 妳挑選/修改 → 確認後才用 Higgsfield 生成 → 疊字輸出
+month: "YYYY-MM"
+account: "magictang2020"
 status: draft            # draft → confirmed → videos_done → posted
 higgsfield:
-  model: grok_video_v15_lite   # 5 秒 720p 約 5 點;預設 auto(Seedance 2.5)約 35 點
+  model: grok_video_v15_lite   # 1 點/秒;生成 8 秒後來回播放補成 20 秒
   aspect_ratio: "9:16"
-  duration: 5
+  duration: 8
 posts:
-  - date: "2027-01-05"
-    topic: "新年第一篇"
-    overlay_text: "新年第一篇｜2027 一起出發吧！\n留言「機票」拿本月特價航線"
-    text_position: center      # top / center / bottom
+  - no: 0                      # 篇號接續上個月
+    type: reel
+    date: "YYYY-MM-DD"
+    topic: ""
+    title: "大標題(可用 \n 手動換行)"
+    cards:                     # 6 張字卡,每張 3 秒;大標題先單獨出現 2 秒,共 20 秒
+      - ""
+      - ""
+      - ""
+      - ""
+      - ""
+      - ""
+    seconds_per_card: 3
     caption: |
-      新的一年，第一站想去哪？✈️
-      留言「機票」我私訊你本月特價航線 👇
-      #旅行 #機票 #2027
-    bg_prompt: "Slow aerial drift over a calm turquoise sea at sunrise, soft warm light, cinematic, no text, no people"
-    video_url: ""              # Higgsfield 完成後填入
+      🔮 追蹤+留下「關鍵字」，接引上天開運能量。
+      (三句重點摘要)
+      ✨ 落實能量修補行動： 想透過「供好香」來沉澱空間磁場、與神明能量深度連結嗎？ 欲了解捐香細節，請直接點擊個人檔案連結 🔗 願好運隨行 #主題標籤 #糖三藏 #自我覺察 #magictang2020 #短影音 #Reels
+    bg_prompt: "Slow-motion vertical background video. Incense smoke ... dark interior, meditative luxury oriental mood. No people, no text."
+    video_url: ""
+  - no: 0
+    type: carousel             # 一月一神佛 AI 視覺輪播(Higgsfield generate_image,4:5)
+    date: "YYYY-MM-DD"
+    deity: ""
+    slides: []                 # 每張的圖片提示詞與疊字
+    caption: ""

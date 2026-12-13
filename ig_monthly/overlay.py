@@ -33,21 +33,53 @@ def display_width(s):
     return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in s)
 
 
+PUNCT = "，。、！？；：,.!?;:」』）)"
+
+
+def _char_wrap(para, limit):
+    lines, cur = [], ""
+    for ch in para:
+        if display_width(cur + ch) > limit and cur and ch not in PUNCT:
+            lines.append(cur)
+            cur = "" if ch == " " else ch
+        else:
+            cur += ch
+    return lines + [cur]
+
+
 def wrap(text, max_width):
-    """依顯示寬度斷行(中文字算 2),保留使用者自己的換行。"""
+    """斷行:優先在標點後換行、標點不放行首;保留使用者自己的換行(\\n)。"""
     lines = []
     for para in text.replace("\\n", "\n").split("\n"):
-        # 平均分配每行寬度,避免最後一行只剩一兩個字
-        n = max(1, -(-display_width(para) // max_width))
-        limit = min(max_width, -(-display_width(para) // n) + 1)
-        cur = ""
+        if display_width(para) <= max_width:
+            lines.append(para)
+            continue
+        # 先依標點切成小句
+        chunks, cur = [], ""
         for ch in para:
-            if display_width(cur + ch) > limit:
-                lines.append(cur)
-                cur = "" if ch == " " else ch
+            cur += ch
+            if ch in PUNCT:
+                chunks.append(cur)
+                cur = ""
+        if cur:
+            chunks.append(cur)
+        # 小句盡量塞滿一行,塞不下才換行
+        line = ""
+        for c in chunks:
+            if display_width(line + c) <= max_width:
+                line += c
             else:
-                cur += ch
-        lines.append(cur)
+                if line:
+                    lines.append(line)
+                if display_width(c) <= max_width:
+                    line = c
+                else:
+                    n = -(-display_width(c) // max_width)
+                    parts = _char_wrap(c, -(-display_width(c) // n) + 1)
+                    lines.extend(parts[:-1])
+                    line = parts[-1]
+        if line:
+            lines.append(line)
     return "\n".join(lines)
 
 
@@ -87,6 +119,65 @@ def render(video, text, out, font=None, position="center"):
     return out
 
 
+def _drawtext(font, textfile, size, y, enable=None, fade=None, box_alpha=0.45):
+    alpha = ""
+    if fade:
+        a, b = fade
+        # 0.4 秒淡入、0.4 秒淡出
+        alpha = (f":alpha='if(lt(t,{a}),0,if(lt(t,{a}+0.4),(t-{a})/0.4,"
+                 f"if(lt(t,{b}-0.4),1,if(lt(t,{b}),({b}-t)/0.4,0))))'")
+    en = f":enable='between(t,{enable[0]},{enable[1]})'" if enable else ""
+    return (
+        f"drawtext=fontfile='{font}':textfile='{textfile}':fontsize={size}"
+        f":fontcolor=white:line_spacing={size // 3}"
+        f":box=1:boxcolor=black@{box_alpha}:boxborderw={size // 2}"
+        f":shadowcolor=black@0.6:shadowx=2:shadowy=2"
+        f":x=(w-text_w)/2:y={y}{alpha}{en}"
+    )
+
+
+def render_reel(video, title, cards, out, font=None, intro=2.0, per_card=3.0, outro=0.0):
+    """IG Reels 條列格式:大標題固定在上方,字卡依序淡入淡出;背景來回播放補足長度、去掉原音。"""
+    font = find_font(font)
+    w, h = probe_size(video)
+    total = intro + per_card * len(cards) + outro
+    tmp = tempfile.mkdtemp()
+
+    # 來回播放(正放+倒放),煙霧類背景可無縫循環
+    loop = os.path.join(tmp, "loop.mp4")
+    subprocess.run([
+        "ffmpeg", "-y", "-loglevel", "error", "-i", video,
+        "-filter_complex", "[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1[v]",
+        "-map", "[v]", "-an", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", loop,
+    ], check=True)
+
+    def tf(text, name, width_chars):
+        path = os.path.join(tmp, name)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(wrap(text, width_chars))
+        return path
+
+    title_size = max(24, w // 15)
+    card_size = max(22, w // 16)
+    filters = [_drawtext(font, tf(title, "title.txt", int(w * 0.84 / (title_size / 2))),
+                         title_size, "h*0.14", box_alpha=0.55)]
+    for i, card in enumerate(cards):
+        a = intro + i * per_card
+        b = a + per_card
+        filters.append(_drawtext(
+            font, tf(card, f"c{i}.txt", int(w * 0.80 / (card_size / 2))),
+            card_size, "(h-text_h)/2+h*0.08", enable=(a, b), fade=(a, b), box_alpha=0.35))
+
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    subprocess.run([
+        "ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", loop,
+        "-t", f"{total}", "-vf", ",".join(filters),
+        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+        "-an", "-movflags", "+faststart", out,
+    ], check=True)
+    return out
+
+
 def fetch(url, dest):
     urllib.request.urlretrieve(url, dest)
     return dest
@@ -97,7 +188,9 @@ def run_plan(plan_path, out_dir, font=None):
         plan = yaml.safe_load(f)
     os.makedirs(out_dir, exist_ok=True)
     for i, post in enumerate(plan.get("posts", []), 1):
-        if not post.get("overlay_text"):
+        if post.get("type", "reel") != "reel":
+            continue
+        if not (post.get("overlay_text") or post.get("cards")):
             continue
         src = post.get("video")
         if not src and post.get("video_url"):
@@ -106,7 +199,11 @@ def run_plan(plan_path, out_dir, font=None):
             print(f"[略過] 第 {i} 則尚未有背景影片")
             continue
         out = os.path.join(out_dir, f"{post.get('date', i)}_{i:02d}.mp4")
-        render(src, post["overlay_text"], out, font, post.get("text_position", "center"))
+        if post.get("cards"):
+            render_reel(src, post["title"], post["cards"], out, font,
+                        per_card=post.get("seconds_per_card", 3.0))
+        else:
+            render(src, post["overlay_text"], out, font, post.get("text_position", "center"))
         print(f"[完成] {out}")
 
 
