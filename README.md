@@ -282,7 +282,7 @@ python -m flight_monitor.main --no-notify --no-refresh
 
 **流程**
 
-1. **每月 1 日** Claude 的排程任務會自動啟動，依 `ig_monthly/plans/TEMPLATE.yaml` 格式草擬當月貼文（日期、主題、疊在影片上的文字、IG 說明文、背景影片提示詞），存成 `ig_monthly/plans/YYYY-MM.yaml`，並等你確認。
+1. **每月 1～5 日** Claude 的排程任務會自動啟動，依 `ig_monthly/plans/TEMPLATE.yaml` 格式草擬當月貼文（日期、主題、疊在影片上的文字、IG 說明文、背景影片提示詞），存成 `ig_monthly/plans/YYYY-MM.yaml`，並等你確認。
 2. 你回覆修改或「確認」後，Claude 用 Higgsfield 為每則貼文產生 9:16 背景影片（預設 `grok_video_v15_lite`，5 秒約 5 點）。
 3. 用下列指令把文案疊上影片，輸出可直接上傳 IG Reels 的 mp4：
 
@@ -297,3 +297,13 @@ python -m ig_monthly.overlay --video bg.mp4 --text "第一行\n第二行" --out 
 ```
 
 需要 `ffmpeg` 與中文字型（Noto Sans CJK 或文泉驛正黑），字型可用 `--font` 指定。
+
+### 沉香研究所風格（推薦）
+
+`ig_monthly/style_reel.py` 仿照帳號既有 Reels：明體白字（Noto Serif TC，已附在 `ig_monthly/fonts/`）、無底框、加字距與柔和陰影；
+標題頁 → 6 則條列，每則在第一個逗號處拆成兩段依序出現；右下角固定 `@magictang2020` 與 ✦。
+背景可放多支 Higgsfield 短片（`video_urls`），會來回播放並交叉淡化接成完整長度。
+
+```bash
+python -m ig_monthly.style_reel --plan ig_monthly/plans/2026-12.yaml --out out/2026-12
+```
